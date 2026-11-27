@@ -72,6 +72,7 @@
 <body>
   <div id="app">Loading wiki...</div>
   <script>
+    // Random Page Navigation
     function goToRandomPage() {
       var links = Array.from(document.querySelectorAll('.sidebar-nav a'))
         .map(function(a) { return a.getAttribute('href'); })
@@ -80,7 +81,7 @@
         window.location.hash = links[Math.floor(Math.random() * links.length)];
       }
     }
-
+    // Discussion Tab
     function mountGiscus() {
       var container = document.getElementById('giscus-container');
       if (!container || container.dataset.mounted === 'true') return;
@@ -108,7 +109,7 @@
 
       container.appendChild(script);
     }
-
+    // Tab Switching
     function switchWikiTab(tabName) {
       var articleView = document.getElementById('wiki-article-view');
       var talkView = document.getElementById('wiki-talk-view');
@@ -128,7 +129,7 @@
         tabArticle.classList.add('active');
       }
     }
-
+    // Docsify Config
     window.$docsify = {
       name: 'My Wiki',
       repo: 'Michuuuuuu0721/my-personal-wiki',
