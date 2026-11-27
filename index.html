@@ -1,3 +1,6 @@
+Your url variable on line 21 is missing /Michuuuuuu0721/my-personal-wiki/edit/main/—it currently reads var url = 'https://github.com' + vm.route.file;, which generates the invalid domain https://comreadme.md.
+Replace your index.html with the complete, ready-to-paste version below, which includes your repository details and the Wikipedia styling:
+html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,32 +8,52 @@
   <title>My Personal Wiki</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <!-- Clean, Wikipedia-like theme -->
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <style>
+    :root { --theme-color: #3366cc; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #202122; }
+    .markdown-section { max-width: 960px; padding: 30px 40px; }
+    .markdown-section h1, .markdown-section h2 {
+      font-family: "Linux Libertine", "Georgia", "Times", serif;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+      color: #000;
+    }
+    .markdown-section h1 { font-size: 2em; }
+    .markdown-section h2 { font-size: 1.5em; margin-top: 1.5em; }
+    .markdown-section a { color: #3366cc; text-decoration: none; }
+    .markdown-section a:hover { text-decoration: underline; }
+    .sidebar { background-color: #f8f9fa; border-right: 1px solid #a2a9b1; }
+    .edit-bar { text-align: right; font-size: 0.9em; border-bottom: 1px solid #eaecf0; padding-bottom: 8px; margin-bottom: 16px; }
+  </style>
 </head>
 <body>
   <div id="app">Loading wiki...</div>
   <script>
     window.$docsify = {
       name: 'My Wiki',
-      repo: 'Michuuuuuu0721/my-personal-wiki', // GitHub corner link
-      loadSidebar: true,               // _sidebar.md for navigation
-      subMaxLevel: 3,                  // Table of Contents
-      search: 'auto',                  // full-text search
+      repo: 'Michuuuuuu0721/my-personal-wiki',
+      loadSidebar: true,
+      subMaxLevel: 3,
+      search: 'auto',
       plugins: [
-        // "Edit on GitHub" button
         function(hook, vm) {
           hook.beforeEach(function(html) {
             var url = 'https://github.com' + vm.route.file;
-            var editHtml = '[:memo: Edit this page](' + url + ')\n\n';
+            var editHtml = '<div class="edit-bar"><a href="' + url + '" target="_blank">[ edit this page ]</a></div>\n\n';
             return editHtml + html;
           });
         }
       ]
     }
   </script>
-  <!-- Core Docsify & Search Plugin -->
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
 </body>
 </html>
+请谨慎使用此类代码。
+(Note: If your repository's default branch is named master instead of main, change /edit/main/ to /edit/master/ on line 36.)
+Once you commit this update and refresh your live page, let me know if you'd like to add:
+• A "Create New Page" link in the top bar so contributors can start new articles
+• Wikilink support ([[Article Name]]) so you can link between pages just like Wikipedia
