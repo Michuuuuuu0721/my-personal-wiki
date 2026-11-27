@@ -1,6 +1,3 @@
-Your url variable on line 21 is missing /Michuuuuuu0721/my-personal-wiki/edit/main/—it currently reads var url = 'https://github.com' + vm.route.file;, which generates the invalid domain https://comreadme.md.
-Replace your index.html with the complete, ready-to-paste version below, which includes your repository details and the Wikipedia styling:
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +37,7 @@ html
       plugins: [
         function(hook, vm) {
           hook.beforeEach(function(html) {
-            var url = 'https://github.com' + vm.route.file;
+            var url = 'https://github.com/Michuuuuuu0721/my-personal-wiki/blob/main/' + vm.route.file;
             var editHtml = '<div class="edit-bar"><a href="' + url + '" target="_blank">[ edit this page ]</a></div>\n\n';
             return editHtml + html;
           });
@@ -52,8 +49,3 @@ html
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
 </body>
 </html>
-请谨慎使用此类代码。
-(Note: If your repository's default branch is named master instead of main, change /edit/main/ to /edit/master/ on line 36.)
-Once you commit this update and refresh your live page, let me know if you'd like to add:
-• A "Create New Page" link in the top bar so contributors can start new articles
-• Wikilink support ([[Article Name]]) so you can link between pages just like Wikipedia
