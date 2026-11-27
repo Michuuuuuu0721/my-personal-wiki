@@ -110,7 +110,7 @@
       container.dataset.loaded = 'true';
 
       var script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
+      script.src = 'https://giscus.app';
       script.setAttribute('data-repo', 'Michuuuuuu0721/my-personal-wiki');
       script.setAttribute('data-repo-id', 'R_kgDOV-Nhlw');
       script.setAttribute('data-category', 'Wiki Discussion');
@@ -136,12 +136,13 @@
       search: 'auto',
       plugins: [
         function(hook, vm) {
-          // Convert [[Wikilinks]] before parsing Markdown
+          // FIXED: Convert [[Page]] into standard Docsify Markdown links (page.md)
           hook.beforeEach(function(markdown) {
             return markdown.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(match, target, label) {
               var displayText = label || target.split('/').pop().replace(/-/g, ' ');
-              var slug = target.trim().replace(/\s+/g, '-').toLowerCase();
-              return '[' + displayText + '](#/' + slug + ')';
+              var filePath = target.trim().replace(/\s+/g, '-').toLowerCase();
+              if (!filePath.endsWith('.md')) filePath += '.md';
+              return '[' + displayText + '](/' + filePath + ')';
             });
           });
 
