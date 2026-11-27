@@ -72,7 +72,7 @@
 <body>
   <div id="app">Loading wiki...</div>
   <script>
-    // Random Article
+    // Helper: Random Article
     function goToRandomPage() {
       var links = Array.from(document.querySelectorAll('.sidebar-nav a'))
         .map(function(a) { return a.getAttribute('href'); })
@@ -82,7 +82,7 @@
       }
     }
 
-    // Switch between Article and Talk
+    // Helper: Switch between Article and Talk tabs
     function switchWikiTab(tabName) {
       var articleView = document.getElementById('wiki-article-view');
       var talkView = document.getElementById('wiki-talk-view');
@@ -94,38 +94,12 @@
         talkView.style.display = 'block';
         tabArticle.classList.remove('active');
         tabTalk.classList.add('active');
-        loadGiscusForCurrentPage();
       } else {
         talkView.style.display = 'none';
         articleView.style.display = 'block';
         tabTalk.classList.remove('active');
         tabArticle.classList.add('active');
       }
-    }
-
-    // Inject Giscus mapped to the current .md
-    function loadGiscusForCurrentPage() {
-      var container = document.getElementById('giscus-thread');
-      if (!container || container.dataset.loaded === 'true') return;
-      container.dataset.loaded = 'true';
-
-      var script = document.createElement('script');
-      script.src = 'https://giscus.app';
-      script.setAttribute('data-repo', 'Michuuuuuu0721/my-personal-wiki');
-      script.setAttribute('data-repo-id', 'R_kgDOV-Nhlw');
-      script.setAttribute('data-category', 'Wiki Discussion');
-      script.setAttribute('data-category-id', 'DIC_kwDOV-Nhl84DMHPw');
-      script.setAttribute('data-mapping', 'specific');
-      script.setAttribute('data-term', container.dataset.term);
-      script.setAttribute('data-strict', '0');
-      script.setAttribute('data-reactions-enabled', '1');
-      script.setAttribute('data-emit-metadata', '0');
-      script.setAttribute('data-input-position', 'bottom');
-      script.setAttribute('data-theme', 'light');
-      script.setAttribute('data-lang', 'en');
-      script.setAttribute('crossorigin', 'anonymous');
-      script.async = true;
-      container.appendChild(script);
     }
 
     window.$docsify = {
@@ -148,10 +122,11 @@
 
           // Wrap HTML in Two-Tab layout
           hook.afterEach(function(html, next) {
-            var repoBase = 'https://github.com/Michuuuuuu0721/my-personal-wiki';
+            var repoBase = 'https://github.com';
             var viewUrl = repoBase + '/blob/main/' + vm.route.file;
-            var newUrl = repoBase + '/new/main/';
-            var pageId = vm.route.file || 'README.md';
+            var newUrl = repoBase + '/new/main';
+            // Clean page identifier (removes leading slash if present)
+            var pageId = (vm.route.file || 'README.md').replace(/^\/+/, '');
 
             var wrappedHtml =
               '<div class="wiki-header-bar">' +
@@ -170,10 +145,38 @@
                 '<div class="talk-notice">' +
                   '<strong>Talk:' + pageId + '</strong> — This is the discussion page for proposing improvements to the article. Sign in with GitHub below to post a comment.' +
                 '</div>' +
-                '<div id="giscus-thread" data-term="' + pageId + '"><div class="giscus"></div></div>' +
+                '<div id="giscus-container"><div class="giscus"></div></div>' +
               '</div>';
 
             next(wrappedHtml);
+          });
+
+          // 3. Inject Giscus automatically after Docsify renders the DOM
+          hook.doneEach(function() {
+            var container = document.getElementById('giscus-container');
+            if (!container) return;
+
+            var pageId = (vm.route.file || 'README.md').replace(/^\/+/, '');
+            container.innerHTML = '<div class="giscus"></div>';
+
+            var script = document.createElement('script');
+            script.src = 'https://giscus.app';
+            script.setAttribute('data-repo', 'Michuuuuuu0721/my-personal-wiki');
+            script.setAttribute('data-repo-id', 'R_kgDOV-Nhlw');
+            script.setAttribute('data-category', 'Wiki Discussion');
+            script.setAttribute('data-category-id', 'DIC_kwDOV-Nhl84DMHPw');
+            script.setAttribute('data-mapping', 'specific');
+            script.setAttribute('data-term', pageId);
+            script.setAttribute('data-strict', '0');
+            script.setAttribute('data-reactions-enabled', '1');
+            script.setAttribute('data-emit-metadata', '0');
+            script.setAttribute('data-input-position', 'bottom');
+            script.setAttribute('data-theme', 'light');
+            script.setAttribute('data-lang', 'en');
+            script.setAttribute('crossorigin', 'anonymous');
+            script.async = true;
+
+            container.appendChild(script);
           });
         }
       ]
