@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Personal Wiki</title>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+  <!-- Clean, Wikipedia-like theme -->
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+</head>
+<body>
+  <div id="app">Loading wiki...</div>
+  <script>
+    window.$docsify = {
+      name: 'My Wiki',
+      repo: 'Michuuuuuu0721/my-personal-wiki', // GitHub corner link
+      loadSidebar: true,               // _sidebar.md for navigation
+      subMaxLevel: 3,                  // Table of Contents
+      search: 'auto',                  // full-text search
+      plugins: [
+        // "Edit on GitHub" button
+        function(hook, vm) {
+          hook.beforeEach(function(html) {
+            var url = 'https://github.com' + vm.route.file;
+            var editHtml = '[:memo: Edit this page](' + url + ')\n\n';
+            return editHtml + html;
+          });
+        }
+      ]
+    }
+  </script>
+  <!-- Core Docsify & Search Plugin -->
+  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+  <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+</body>
+</html>
