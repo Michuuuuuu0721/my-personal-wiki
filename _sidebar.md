@@ -1,5 +1,5 @@
 * [Home](/)
-* [Guidelines](/contributing.md)
+* [Contributing Guidelines](/contributing.md)
 * **Chemistry**
   * [Alkanes](/chemistry/alkanes.md)
   * [Formaldehyde](/chemistry/formaldehyde.md)
