@@ -1,4 +1,4 @@
-# Guidelines
+# Contributing Guidelines
 
 Anyone with a GitHub account can create new articles or improve existing ones. Please follow these guidelines to keep the wiki consistent and organized.
 
