@@ -1,2 +1,2 @@
 # User:Michu 
-Michu's Michu, duh
+Michu's Michu, duh.
