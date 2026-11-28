@@ -79,7 +79,7 @@
       if (btn) {
         var p = window.location.hash.replace(/^#\/+/, '').split('?')[0];
         var dir = p.includes('/') ? p.substring(0, p.lastIndexOf('/') + 1) : '';
-        btn.href = 'https://github.com/Michuuuuuu0721/my-personal-wiki/main/new/main/' + dir;
+        btn.href = 'https://github.com/Michuuuuuu0721/my-personal-wiki/new/main/' + dir;
       }
     });
     // Random Page Navigation
@@ -220,20 +220,6 @@
               });
             }
           });
-          // Pre-fill missing filename on the 404 page
-          var createBtn = document.getElementById('create-missing-page-btn');
-          if (createBtn) {
-            // Reads "#/chemistry/benzene" -> "chemistry/benzene"
-            var hashPath = window.location.hash.replace(/^#\/+/, '').split('?')[0];
-            var currentDir = hashPath.includes('/') 
-              ? hashPath.substring(0, hashPath.lastIndexOf('/') + 1) 
-              : '';
-            
-            createBtn.href = 'https://github.com/Michuuuuuu0721/my-personal-wiki/' + currentDir;
-            createBtn.innerHTML = currentDir 
-              ? '<strong>+ Create this article in "' + currentDir + '" on GitHub</strong>'
-              : '<strong>+ Create this article on GitHub</strong>';
-          }
         }
       ]
     }
