@@ -6,7 +6,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
   <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css" />
+  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <style>
     :root { --theme-color: #3366cc; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #202122; }
@@ -82,6 +82,7 @@
         window.location.hash = links[Math.floor(Math.random() * links.length)];
       }
     }
+
     // Discussion Tab
     function mountGiscus() {
       var container = document.getElementById('giscus-container');
@@ -92,7 +93,7 @@
       container.innerHTML = '<div class="giscus"></div>';
 
       var script = document.createElement('script');
-      script.src = 'https://giscus.app/client.js';
+      script.src = 'https://giscus.app';
       script.setAttribute('data-repo', 'Michuuuuuu0721/my-personal-wiki');
       script.setAttribute('data-repo-id', 'R_kgDOV-Nhlw');
       script.setAttribute('data-category', 'Wiki Discussion');
@@ -110,6 +111,7 @@
 
       container.appendChild(script);
     }
+
     // Tab Switching
     function switchWikiTab(tabName) {
       var articleView = document.getElementById('wiki-article-view');
@@ -130,6 +132,7 @@
         tabArticle.classList.add('active');
       }
     }
+
     // Docsify Config
     window.$docsify = {
       name: 'My Wiki',
@@ -139,17 +142,34 @@
       search: 'auto',
       plugins: [
         function(hook, vm) {
+          var mathBlocks = [];
+
           hook.beforeEach(function(markdown) {
-            return markdown.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(match, target, label) {
+            mathBlocks = [];
+            // 1. Protect $$...$$ and $...$ math formulas from Markdown underscore/asterisk mangling
+            markdown = markdown.replace(/\$\$([\s\S]+?)\$\$|\$([^\n$]+?)\$/g, function(match) {
+              mathBlocks.push(match);
+              return 'MATHPLACEHOLDER' + (mathBlocks.length - 1) + 'ENDMATH';
+            });
+
+            // 2. Convert [[Wikilinks]]
+            markdown = markdown.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(match, target, label) {
               var displayText = label || target.split('/').pop().replace(/-/g, ' ');
               var filePath = target.trim().replace(/\s+/g, '-').toLowerCase();
               if (!filePath.endsWith('.md')) filePath += '.md';
               return '[' + displayText + '](/' + filePath + ')';
             });
+
+            return markdown;
           });
 
           hook.afterEach(function(html, next) {
-            var repoBase = 'https://github.com/Michuuuuuu0721/my-personal-wiki';
+            // 3. Restore protected math formulas into the HTML
+            html = html.replace(/MATHPLACEHOLDER(\d+)ENDMATH/g, function(match, index) {
+              return mathBlocks[Number(index)];
+            });
+
+            var repoBase = 'https://github.com';
             var viewUrl = repoBase + '/blob/main/' + vm.route.file;
             var newUrl = repoBase + '/new/main';
             var pageId = (vm.route.file || 'README.md').replace(/^\/+/, '');
@@ -176,6 +196,20 @@
 
             next(wrappedHtml);
           });
+
+          // 4. Render all LaTeX & chemical formulas with KaTeX auto-render
+          hook.doneEach(function() {
+            var articleEl = document.getElementById('wiki-article-view');
+            if (articleEl && window.renderMathInElement) {
+              renderMathInElement(articleEl, {
+                delimiters: [
+                  { left: '$$', right: '$$', display: true },
+                  { left: '$', right: '$', display: false }
+                ],
+                throwOnError: false
+              });
+            }
+          });
         }
       ]
     }
@@ -183,7 +217,9 @@
   <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify-footnote/dist/docsify-footnote.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
-  <script src="//cdn.jsdelivr.net/npm/docsify-katex@latest/dist/docsify-katex.js"></script>
+  <!-- KaTeX Core + Chemistry (mhchem) + Auto-Render -->
+  <script src="//cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/mhchem.min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 </body>
 </html>
