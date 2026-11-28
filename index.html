@@ -210,7 +210,7 @@
             next(wrappedHtml);
           });
 
-          // 4. Render all LaTeX & chemical formulas with KaTeX auto-render
+          // Render all LaTeX & chemical formulas with KaTeX auto-render
           hook.doneEach(function() {
             var articleEl = document.getElementById('wiki-article-view');
             if (articleEl && window.renderMathInElement) {
@@ -231,7 +231,8 @@
 
               // Convert "#/chemistry/benzene" -> "chemistry/benzene.md"
               var filePath = href.replace(/^#\/+/, '');
-              if (!filePath.endsWith('.md')) filePath += '.md';
+              if (filePath.endsWith('/')) filePath += 'README.md';
+              else if (!filePath.endsWith('.md')) filePath += '.md';
 
               fetch(filePath, { method: 'HEAD' })
                 .then(function(res) {
