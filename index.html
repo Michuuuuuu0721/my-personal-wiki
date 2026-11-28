@@ -73,6 +73,15 @@
 <body>
   <div id="app">Loading wiki...</div>
   <script>
+    // Global click handler for the 404 "+ Create this article" button
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('#create-missing-page-btn');
+      if (btn) {
+        var p = window.location.hash.replace(/^#\/+/, '').split('?')[0];
+        var dir = p.includes('/') ? p.substring(0, p.lastIndexOf('/') + 1) : '';
+        btn.href = 'https://github.com/Michuuuuuu0721/my-personal-wiki/main/new/main/' + dir;
+      }
+    });
     // Random Page Navigation
     function goToRandomPage() {
       var links = Array.from(document.querySelectorAll('.sidebar-nav a'))
