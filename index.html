@@ -22,6 +22,9 @@
     .markdown-section h2 { font-size: 1.5em; margin-top: 1.5em; }
     .markdown-section a { color: #3366cc; text-decoration: none; }
     .markdown-section a:hover { text-decoration: underline; }
+    /* Red Links for unwritten pages */
+  .markdown-section a.redlink { color: #ba0000 !important; }
+  .markdown-section a.redlink:hover { color: #a55858 !important; text-decoration: underline; }
     .sidebar { background-color: #f8f9fa; border-right: 1px solid #a2a9b1; }
 
     /* Navigation Bar & Two-Tab */
@@ -219,6 +222,28 @@
                 throwOnError: false
               });
             }
+            // Check internal wiki links and color missing pages #ba0000 Wikipedia red
+            var articleLinks = document.querySelectorAll('#wiki-article-view a[href^="#/"]');
+            articleLinks.forEach(function(link) {
+              var href = link.getAttribute('href');
+              // Ignore same-page section jumps (e.g., #/page?id=section) and root home link
+              if (!href || href === '#/' || href.includes('?id=')) return;
+
+              // Convert "#/chemistry/benzene" -> "chemistry/benzene.md"
+              var filePath = href.replace(/^#\/+/, '');
+              if (!filePath.endsWith('.md')) filePath += '.md';
+
+              fetch(filePath, { method: 'HEAD' })
+                .then(function(res) {
+                  if (!res.ok) {
+                    link.classList.add('redlink');
+                    link.title = (link.textContent || filePath) + ' (page does not exist)';
+                  }
+                })
+                .catch(function() {
+                  link.classList.add('redlink');
+                });
+            });
           });
         }
       ]
