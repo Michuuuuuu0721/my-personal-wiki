@@ -1,4 +1,4 @@
 * [Home](/)
-* [Formaldehyde](/formaldehyde.md)
 * **Chemistry**
   * [Alkanes](/chemistry/alkanes.md)
+  * [Formaldehyde](/chemistry/formaldehyde.md)
