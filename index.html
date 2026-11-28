@@ -149,6 +149,7 @@
     window.$docsify = {
       name: 'My Wiki',
       repo: 'Michuuuuuu0721/my-personal-wiki',
+      basePath: '/my-personal-wiki/',
       loadSidebar: true,
       notFoundPage: true,
       subMaxLevel: 3,
@@ -159,13 +160,13 @@
 
           hook.beforeEach(function(markdown) {
             mathBlocks = [];
-            // 1. Protect $$...$$ and $...$ math formulas from Markdown underscore/asterisk mangling
+            // Protect $$...$$ and $...$ math formulas from Markdown underscore/asterisk mangling
             markdown = markdown.replace(/\$\$([\s\S]+?)\$\$|\$([^\n$]+?)\$/g, function(match) {
               mathBlocks.push(match);
               return 'MATHPLACEHOLDER' + (mathBlocks.length - 1) + 'ENDMATH';
             });
 
-            // 2. Convert [[Wikilinks]]
+            // Convert [[Wikilinks]]
             markdown = markdown.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, function(match, target, label) {
               var displayText = label || target.split('/').pop().replace(/-/g, ' ');
               var filePath = target.trim().replace(/\s+/g, '-').toLowerCase();
