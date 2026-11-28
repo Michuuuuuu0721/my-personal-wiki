@@ -1,10 +1,10 @@
-# Article Creation Guidelines
+# Guidelines
 
 Anyone with a GitHub account can create new articles or improve existing ones. Please follow these guidelines to keep the wiki consistent and organized.
 
 ---
 
-## 1. Naming & Folder Structure
+## Naming & Folder Structure
 * **Use lowercase and hyphens:** Name files with lowercase letters and hyphens instead of spaces (e.g., `quantum-mechanics.md`, not `Quantum Mechanics.md`).
 * **Group by subject folder:** Place articles in the appropriate folder by typing the folder path in GitHub's filename field:
   * `chemistry/your-topic.md`
@@ -14,7 +14,7 @@ Anyone with a GitHub account can create new articles or improve existing ones. P
 
 ---
 
-## 2. Standard Article Layout
+## Standard Article Layout
 Start every article with a single `# Title` heading followed by a brief lead paragraph:
 
 ```markdown
@@ -31,7 +31,7 @@ Main body content goes here...
 
 ---
 
-## 3. Wiki Formatting & Formulas
+## Wiki Formatting & Formulas
 * **Wikilinks:** Link to other pages using double brackets:
   * `[[chemistry/alkanes|Alkanes]]` displays **Alkanes** and links to `chemistry/alkanes.md`.
 * **Footnotes:** Place `[^1]` inline and define `[^1]: Source` at the bottom.
@@ -42,7 +42,7 @@ Main body content goes here...
 
 ---
 
-## 4. Submitting Your Page
+## Submitting Your Page
 1. Click **Commit changes...** at the top right of GitHub's editor.
 2. Enter a brief summary of your new article or edit.
 3. Select **Propose changes** and click **Create pull request**.
