@@ -23,7 +23,6 @@ Start every article with a single `# Title` heading followed by a brief lead par
 ## Overview
 Main body content goes here...
 
----
 
 [^1]: Author, Year, *Source Title*.
 ```
