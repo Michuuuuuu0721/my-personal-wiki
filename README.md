@@ -6,5 +6,6 @@ You may also add a new page by clicking **"+ new page"**. Feel free to add **"Us
 
 Note that this wiki is still under construction. Utilities are subjects to change.
 
-## Featured Articles
-* [[chemistry/formaldehyde|Formaldehyde]]
+## Contributing
+
+Details about editing and contributing to this wiki, please refer to [[contributing|this guide]].
