@@ -9,7 +9,7 @@ Anyone with a GitHub account can create new articles or improve existing ones. P
 * **Group by subject folder:** Place articles in the appropriate folder by typing the folder path in GitHub's filename field:
   * `chemistry/your-topic.md`
   * `physics/your-topic.md`
-  * `user/your-username.md` *(for personal user pages)*
+  * `users/your-username.md` *(for personal user pages)*
 * **Automatic Sidebar:** You do not need to edit `_sidebar.md`. Once your Pull Request is merged, an automated bot adds your page to the sidebar using its `# Title`.
 
 ## Standard Article Layout
