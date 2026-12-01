@@ -12,8 +12,6 @@ Anyone with a GitHub account can create new articles or improve existing ones. P
   * `user/your-username.md` *(for personal user pages)*
 * **Automatic Sidebar:** You do not need to edit `_sidebar.md`. Once your Pull Request is merged, an automated bot adds your page to the sidebar using its `# Title`.
 
----
-
 ## Standard Article Layout
 Start every article with a single `# Title` heading followed by a brief lead paragraph:
 
@@ -25,10 +23,10 @@ Start every article with a single `# Title` heading followed by a brief lead par
 ## Overview
 Main body content goes here...
 
+---
+
 [^1]: Author, Year, *Source Title*.
 ```
-
----
 
 ## Wiki Formatting & Formulas
 * **Wikilinks:** Link to other pages using double brackets:
@@ -39,7 +37,6 @@ Main body content goes here...
   * Block equations: `$$\int_a^b f(x)\,dx$$`
   * Chemical formulas: `$\ce{CH4 + 2O2 -> CO2 + 2H2O}$`
 
----
 
 ## Submitting Your Page
 1. Click **Commit changes...** at the top right of GitHub's editor.
