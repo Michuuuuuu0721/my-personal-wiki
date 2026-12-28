@@ -8,7 +8,7 @@ $$\ce{6CO2 + 6H2O ->[\text{light}][\text{chlorophyll}] C6H12O6 + 6O2}$$
 
 ## Structural Adaptations for Photosynthesis (What, How & Why)
 
-### Chloroplast Adaptations
+### [[biology/chloroplast|Chloroplast]] Adaptations
 
 | Structure | Adaptation | Functional Significance (Why?) |
 | :--- | :--- | :--- |
