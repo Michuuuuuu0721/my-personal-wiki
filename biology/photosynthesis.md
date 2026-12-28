@@ -6,9 +6,9 @@ $$\ce{6CO2 + 6H2O ->[\text{light}][\text{chlorophyll}] C6H12O6 + 6O2}$$
 
 ---
 
-## 1. Structural Adaptations for Photosynthesis (What, How & Why)
+## Structural Adaptations for Photosynthesis (What, How & Why)
 
-### A. Chloroplast Adaptations
+### Chloroplast Adaptations
 
 | Structure | Adaptation | Functional Significance (Why?) |
 | :--- | :--- | :--- |
@@ -17,7 +17,7 @@ $$\ce{6CO2 + 6H2O ->[\text{light}][\text{chlorophyll}] C6H12O6 + 6O2}$$
 | **Starch grains & lipid droplets** | Present inside the stroma | Allows immediate, osmotically inactive **temporary storage** of excess photosynthetic products without lowering the water potential of the chloroplast. |
 | **Double membrane** | Thin, selectively permeable outer and inner membranes | Allows rapid diffusion of $\ce{CO2}$ in and $\ce{O2}$ out while compartmentalizing enzymes and substrates. |
 
-### B. Leaf Adaptations (Connecting Unit 9/10 & Unit 21)
+### Leaf Adaptations (Connecting Unit 9/10 & Unit 21)
 * **Broad, flat lamina & thin blade:** Maximizes surface area for light absorption and shortens the diffusion distance for $\ce{CO2}$ to reach photosynthetic mesophyll cells.
 * **Palisade mesophyll arrangement:** Cylindrical cells packed tightly beneath the upper epidermis, filled with numerous chloroplasts that can move (cyclosis) toward optimal light or away from damaging intense light.
 * **Spongy mesophyll & air spaces:** Loosely packed cells with large interconnected air spaces allow rapid gas diffusion ($\ce{CO2}$ in, $\ce{O2}$ out) to all mesophyll cells.
@@ -26,7 +26,7 @@ $$\ce{6CO2 + 6H2O ->[\text{light}][\text{chlorophyll}] C6H12O6 + 6O2}$$
 
 ---
 
-## 2. Stage 1: Photochemical Reactions (Light-Dependent Stage)
+## Stage 1: Photochemical Reactions (Light-Dependent Stage)
 * **Location:** Thylakoid membrane.
 * **How & Why It Happens:**
   1. **Photoactivation of chlorophyll:** When chlorophyll absorbs photons of red or blue-violet light, electrons are excited to a higher energy level and emitted from the chlorophyll molecule (leaving chlorophyll positively charged / oxidized).
@@ -39,7 +39,7 @@ $$\ce{6CO2 + 6H2O ->[\text{light}][\text{chlorophyll}] C6H12O6 + 6O2}$$
 
 ---
 
-## 3. Stage 2: Calvin Cycle (Light-Independent Stage)
+## Stage 2: Calvin Cycle (Light-Independent Stage)
 * **Location:** Stroma of the chloroplast. *(Note: Does not require light directly, but stops quickly in the dark because it depends on continuous supply of ATP and $\text{NADPH}$ from Stage 1.)*
 
 ### Step-by-Step Mechanism
@@ -60,7 +60,7 @@ A frequent HKDSE question asks how plants make proteins, lipids, and nucleic aci
 
 ---
 
-## 4. Limiting Factors & Compensation Point
+## Limiting Factors & Compensation Point
 * **Law of Limiting Factors:** When a chemical process depends on more than one essential condition, its rate is limited by the factor that is nearest to its minimum value.
 * **Graph Analysis Strategy (HKDSE Standard):**
   * **Rising phase:** The factor on the x-axis is the **limiting factor**; increasing it increases the rate proportionally.
